@@ -26,6 +26,7 @@ nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;g
 nav button{border:0;flex:1;max-width:110px}nav .on{font-weight:800;text-decoration:underline}
 dialog{background:var(--bg);color:var(--ink);border:0;border-radius:16px;width:min(92vw,420px)}dialog>*{width:100%;margin-bottom:8px}dialog img{max-height:40vh;object-fit:contain}
 .receipt{background:#d7263d;color:#fff;font-family:monospace;text-align:center}
+input[type=color]{height:48px;padding:4px}
 </style>
 </head>
 <body>
@@ -69,7 +70,7 @@ function render(){
   <div class="card">Your usual: <b>${top?esc(top[0]):'nothing yet'}</b></div>
   <div class="card">${a.length} cans<br>${(sum(a,'c')/1000).toFixed(1)} g caffeine<br>${sum(a,'s')} g sugar</div>`}
  if(tab=='drinks'){h='<h1>Drinks</h1><p class="dim">Edits apply to cans you add from now on. Values are estimates, so check your can.</p>'+
-  [...S.drinks,null].map((k,i)=>`<form class="card" data-i="${i}">${[['n','Name','text'],['p','Price £','number'],['c','Caffeine mg','number'],['s','Sugar g','number']].map(([f,l,y])=>`<label class="dim">${l}<br><input name="${f}" type="${y}" step="any" min="0" required value="${k?esc(k[f]):''}"></label><br>`).join('')}<button class="go">${k?'Save':'Add drink'}</button>${k?` <button type="button" data-rm="${i}">Remove</button>`:''}</form>`).join('')}
+  [...S.drinks,null].map((k,i)=>`<form class="card" data-i="${i}">${[['n','Name','text'],['p','Price £','number'],['c','Caffeine mg','number'],['s','Sugar g','number']].map(([f,l,y])=>`<label class="dim">${l}<br><input name="${f}" type="${y}" step="any" min="0" required value="${k?esc(k[f]):''}"></label><br>`).join('')}<label class="dim">Tin colour<br><input name="h" type="color" value="${k?(k.h.length==4?k.h.replace(/[0-9a-f]/gi,'$&$&'):k.h):'#888888'}"></label><br><button class="go">${k?'Save':'Add drink'}</button>${k?` <button type="button" data-rm="${i}">Remove</button>`:''}</form>`).join('')}
  $('#view').innerHTML=h;
  document.querySelectorAll('nav [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==tab))}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -79,7 +80,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id=='undo'){S.log.pop();save();render()}
  if(d.del){if(b.dataset.sure){S.log=S.log.filter(x=>x.id!=d.del);save();render()}else{b.dataset.sure=1;b.textContent='Tap to delete'}}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=+f.dataset.i,v=Object.fromEntries(new FormData(f));
- S.drinks[i]={h:'#888',...S.drinks[i],n:v.n,p:+v.p,c:+v.c,s:+v.s};save();render()});
+ S.drinks[i]={h:'#888',...S.drinks[i],n:v.n,h:v.h,p:+v.p,c:+v.c,s:+v.s};save();render()});
 $('#snap').onclick=()=>$('#file').click();
 let shot=0;
 $('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!S.drinks.length){tab='drinks';render();return}const me=++shot;

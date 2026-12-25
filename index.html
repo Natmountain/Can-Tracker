@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Can Log</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAACpElEQVR4nO3dsU0cURhG0VnLEREZQu6GwimDDiyLjA5wgLSBsRBwjd++X+dU8EnvzuwkM3t6frg64LO+rR7A3gREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIjk++oBX+vm7nr1hOM4jsf7p9UTvspp5Gd+L6SbP4zMaGBAl1nP2bCMpj0DXXg9xw4LP2RUQLuczS4732NOQHudyl5r3zAkoB3PY8fNrw0JiFUERDIhoH1/C/ZdfjYhIBYSEImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERDLh33oef/1cPeGTbm5/rJ5QuQORCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERDLhvbABb1ftyx2IREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgmBPR4/7R6wiftu/xsQkAsNCSgHS/lHTe/NiQgVpkT0F4X9F5r3zAnoGOfU9ll53uMCujY4Wwuf+GHnJ4frlZv+Pdu7q5XT/iLYem8mBnQ2YWUNDKdF8MD4qtNewbiPxMQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASARE8htvnz0GCeJPhgAAAABJRU5ErkJggg==">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAACpElEQVR4nO3dsU0cURhG0VnLEREZQu6GwimDDiyLjA5wgLSBsRBwjd++X+dU8EnvzuwkM3t6frg64LO+rR7A3gREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIjk++oBX+vm7nr1hOM4jsf7p9UTvspp5Gd+L6SbP4zMaGBAl1nP2bCMpj0DXXg9xw4LP2RUQLuczS4732NOQHudyl5r3zAkoB3PY8fNrw0JiFUERDIhoH1/C/ZdfjYhIBYSEImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERDLh33oef/1cPeGTbm5/rJ5QuQORCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERDLhvbABb1ftyx2IREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgmBPR4/7R6wiftu/xsQkAsNCSgHS/lHTe/NiQgVpkT0F4X9F5r3zAnoGOfU9ll53uMCujY4Wwuf+GHnJ4frlZv+Pdu7q5XT/iLYem8mBnQ2YWUNDKdF8MD4qtNewbiPxMQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASARE8htvnz0GCeJPhgAAAABJRU5ErkJggg==">
+<meta name="theme-color" content="#ffd60a">
+<meta name="claude:search" content="An energy drink tracker. Photograph a can or tap a drink to log it, see cans by month, and view yearly spend, caffeine and sugar. A phone-style app with a yellow camera button.">
+<style>
+:root{--bg:#eef0ef;--card:#fff;--ink:#16181a;--dim:#6b7075;--acc:#ffd60a;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111314;--card:#1d2022;--ink:#f2f3f3;--dim:#9aa0a6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111314;--card:#1d2022;--ink:#f2f3f3;--dim:#9aa0a6;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:16px 16px 100px}h1{margin:0 0 12px}h3{margin:20px 0 8px}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px}.dim{color:var(--dim);font-size:14px}.big{font-size:56px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid #8885;border-radius:10px;padding:10px;max-width:100%}
+.tile{padding:6px;font-size:12px;overflow:hidden}.tile img,.can{display:block;margin:0 auto 4px;width:100%;height:76px;object-fit:cover;border-radius:6px}
+.can{width:36px;border-radius:8px;border-block:5px solid #bbb}
+.go{background:var(--acc);color:#111;border:0;font-weight:700}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;background:var(--card);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{border:0;flex:1;max-width:110px}nav .on{font-weight:800;text-decoration:underline}
+dialog{background:var(--bg);color:var(--ink);border:0;border-radius:16px;width:min(92vw,420px)}dialog>*{width:100%;margin-bottom:8px}dialog img{max-height:40vh;object-fit:contain}
+.receipt{background:#d7263d;color:#fff;font-family:monospace;text-align:center}
+</style>
+</head>
+<body>
+<main id="view"></main>
+<nav><button data-t="today">Today</button><button data-t="cans">Cans</button><button class="go" id="snap">📷 Snap</button><button data-t="year">Year</button><button data-t="drinks">Drinks</button></nav>
+<input type="file" id="file" accept="image/*" capture="environment" hidden>
+<dialog id="dlg"><img id="pic" alt="Your can"><div id="msg" class="dim"></div><select id="pick" aria-label="Drink"></select><input type="date" id="date" aria-label="Drunk on"><button class="go" id="add">Add can</button><button id="cancel">Cancel</button></dialog>
+<script>
+const $=s=>document.querySelector(s),KEY='canlog';
+// price £, caffeine mg, sugar g per can (estimates)
+let S={drinks:[
+{n:'Monster Original 500ml',p:1.65,c:160,s:55,h:'#3fae29'},
+{n:'Monster Ultra White 500ml',p:1.65,c:150,s:0,h:'#d9dde0'},
+{n:'Red Bull 250ml',p:1.55,c:80,s:27,h:'#2746a8'},
+{n:'Relentless Origin 500ml',p:1.29,c:160,s:23,h:'#222'}],log:[]};
+try{S=JSON.parse(localStorage.getItem(KEY))||S}catch(e){}
+let tab='today',photo='';
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=(d=new Date())=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('#view').insertAdjacentHTML('afterbegin','<div class="card">Couldn’t save: storage is full or blocked.</div>')}}
+const sum=(a,k)=>a.reduce((t,x)=>t+x[k],0);
+const stats=a=>`${sum(a,'c')} mg caffeine · ${sum(a,'s')} g sugar · £${sum(a,'p').toFixed(2)}`;
+const art=x=>x.img?`<img src="${esc(x.img)}" alt="">`:`<span class="can" style="background:${esc(x.h)}"></span>`;
+const tile=x=>`<button class="tile" data-del="${x.id}">${art(x)}${esc(x.d.slice(8)+'/'+x.d.slice(5,7))}</button>`;
+const grid=a=>a.length?`<div class="grid">${a.map(tile).join('')}</div>`:'<div class="dim">No cans yet.</div>';
+function log(i,d,img){const k=S.drinks[i];S.log.push({...k,id:Date.now(),d,img});save();render()}
+function render(){
+ const L=[...S.log].sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id),t=day();let h='';
+ if(tab=='today'){const a=L.filter(x=>x.d==t),w=day(new Date(Date.now()-6*864e5));
+  h=`<h1>Today</h1><div class="card"><div class="big">${a.length}</div>${stats(a)}</div>
+  <h3>Add without a photo</h3><div class="grid">${S.drinks.map((k,i)=>`<button class="tile" data-q="${i}">${art(k)}+ ${esc(k.n)}</button>`).join('')}</div>
+  <h3>Last 7 days: ${L.filter(x=>x.d>=w&&x.d<=t).length} cans</h3>${grid(L.slice(0,8))}
+  ${S.log.length?'<p><button id="undo">Undo last add</button></p>':''}`}
+ if(tab=='cans'){h='<h1>Cans</h1><p class="dim">Tap a can to delete it.</p>';
+  for(const m of [...new Set(L.map(x=>x.d.slice(0,7)))]){const a=L.filter(x=>x.d.startsWith(m));
+   h+=`<h3>${new Date(m+'-15').toLocaleString('en-GB',{month:'long',year:'numeric'})} · ${a.length}</h3>${grid(a)}`}
+  if(!L.length)h+=grid(L)}
+ if(tab=='year'){const y=t.slice(0,4),a=L.filter(x=>x.d.startsWith(y)),n={};a.forEach(x=>n[x.n]=(n[x.n]||0)+1);
+  const top=Object.entries(n).sort((a,b)=>b[1]-a[1])[0];
+  h=`<h1>Your ${y}</h1><div class="card receipt"><p>YOU PAID FOR THIS</p>${Object.entries(n).map(([k,v])=>`<div>${v} × ${esc(k)}</div>`).join('')}<div class="big">£${sum(a,'p').toFixed(2)}</div></div>
+  <div class="card">Your usual: <b>${top?esc(top[0]):'nothing yet'}</b></div>
+  <div class="card">${a.length} cans<br>${(sum(a,'c')/1000).toFixed(1)} g caffeine<br>${sum(a,'s')} g sugar</div>`}
+ if(tab=='drinks'){h='<h1>Drinks</h1><p class="dim">Edits apply to cans you add from now on. Values are estimates, so check your can.</p>'+
+  [...S.drinks,null].map((k,i)=>`<form class="card" data-i="${i}">${[['n','Name','text'],['p','Price £','number'],['c','Caffeine mg','number'],['s','Sugar g','number']].map(([f,l,y])=>`<label class="dim">${l}<br><input name="${f}" type="${y}" step="any" min="0" required value="${k?esc(k[f]):''}"></label><br>`).join('')}<button class="go">${k?'Save':'Add drink'}</button>${k?` <button type="button" data-rm="${i}">Remove</button>`:''}</form>`).join('')}
+ $('#view').innerHTML=h;
+ document.querySelectorAll('nav [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==tab))}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.t){tab=d.t;render()}
+ if(d.q)log(+d.q,day(),'');
+ if(d.rm){if(d.sure){S.drinks.splice(+d.rm,1);save();render()}else{b.dataset.sure=1;b.textContent='Tap again to remove'}}
+ if(b.id=='undo'){S.log.pop();save();render()}
+ if(d.del){if(b.dataset.sure){S.log=S.log.filter(x=>x.id!=d.del);save();render()}else{b.dataset.sure=1;b.textContent='Tap to delete'}}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=+f.dataset.i,v=Object.fromEntries(new FormData(f));
+ S.drinks[i]={h:'#888',...S.drinks[i],n:v.n,p:+v.p,c:+v.c,s:+v.s};save();render()});
+$('#snap').onclick=()=>$('#file').click();
+let shot=0;
+$('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!S.drinks.length){tab='drinks';render();return}const me=++shot;
+ try{const bm=await createImageBitmap(f),r=Math.min(1,600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
+ c.width=bm.width*r;c.height=bm.height*r;c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+ const big=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.8));
+ const s=document.createElement('canvas');s.width=s.height=160;const m=Math.min(c.width,c.height);
+ s.getContext('2d').drawImage(c,(c.width-m)/2,(c.height-m)/2,m,m,0,0,160,160);photo=s.toDataURL('image/jpeg',.7);
+ $('#pic').src=c.toDataURL('image/jpeg',.8);$('#date').value=day();
+ $('#pick').innerHTML=S.drinks.map((k,i)=>`<option value="${i}">${esc(k.n)}</option>`).join('');
+ $('#msg').textContent=window.claude?'Identifying…':'Pick the drink.';$('#dlg').showModal();
+ let touched=false;$('#pick').onchange=()=>touched=true;
+ if(!window.claude)return;
+ const ai=await claude.use('sample');if(!ai)throw 0;
+ const res=await ai.json('Which drink in this list is the can in the photo? '+S.drinks.map((k,i)=>i+'='+k.n).join('; ')+'. Reply only with JSON {"i":number}, using -1 if none match or unsure.',{images:[big]});
+ if(me!=shot)return;
+ if(S.drinks[res.i]){if(!touched)$('#pick').value=res.i;$('#msg').textContent='Looks like this one. Change it if wrong.'}else $('#msg').textContent='Not sure. Pick the drink, or add it under Drinks first.'
+ }catch(x){if(me==shot)$('#msg').textContent='Couldn’t identify it. Pick the drink yourself.'}};
+$('#add').onclick=()=>{const d=$('#date').value||day();$('#dlg').close();log(+$('#pick').value,d,photo)};
+$('#cancel').onclick=()=>$('#dlg').close();
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
